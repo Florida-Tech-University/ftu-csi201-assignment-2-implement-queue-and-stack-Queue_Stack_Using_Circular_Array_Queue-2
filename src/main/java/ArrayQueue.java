@@ -28,20 +28,14 @@ public class ArrayQueue<E> implements QueueADT<E> {
 
     @Override
     public E first() {
-        if (isEmpty()) {
-            return null;
-        }
+        if (isEmpty()) return null;
         return data[front];
     }
 
     @Override
     public void enqueue(E e) {
         Objects.requireNonNull(e, "Null elements are not supported in this assignment.");
-
-        if (size == data.length) {
-            throw new IllegalStateException("Queue is full");
-        }
-
+        if (size == data.length) throw new IllegalStateException("Queue is full");
         int avail = (front + size) % data.length;
         data[avail] = e;
         size++;
@@ -49,18 +43,15 @@ public class ArrayQueue<E> implements QueueADT<E> {
 
     @Override
     public E dequeue() {
-        if (isEmpty()) {
-            return null;
-        }
-
+        if (isEmpty()) return null;
         E answer = data[front];
-        data[front] = null; // help GC
+        data[front] = null;
         front = (front + 1) % data.length;
         size--;
         return answer;
     }
 
-    // used by tests
+    // used by tests only
     int capacity() {
         return data.length;
     }
